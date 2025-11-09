@@ -1,0 +1,37 @@
+x402 Payment Executor - Installation Instructions
+==================================================
+
+For Teammates:
+
+1. Install the package:
+
+   Method 1 - From GitHub (Recommended):
+   npm install git+https://github.com/0xstealthnode/x402-package.git
+
+   Method 2 - From Tarball:
+   npm install ./x402-payment-executor-1.0.0.tgz
+
+2. Import in your code:
+   import { PaymentExecutor } from 'x402-payment-executor';
+
+3. Basic usage:
+   const executor = new PaymentExecutor({
+     payToAddress: 'YOUR_WALLET_ADDRESS',
+     network: 'solana-devnet',
+     price: 0.10,
+   });
+
+4. Use in Express route:
+   app.post('/api/protected', async (req, res) => {
+     const result = await executor.execute(
+       req, res, '/api/protected', 'Service', '$0.10',
+       async () => ({ success: true, data: 'Protected data' })
+     );
+     if (result) res.json(result);
+   });
+
+Supported Networks:
+- Solana: solana, solana-devnet
+- EVM: base, base-sepolia, polygon, polygon-amoy, avalanche, etc.
+
+For questions, contact the package maintainer.

@@ -1,0 +1,21 @@
+# Source files
+src/
+tests/
+
+# Config files
+tsconfig.json
+.env
+.env.*
+
+# Development files
+*.log
+.DS_Store
+*.tsbuildinfo
+*.sh
+
+# Documentation
+*.md
+
+# Git
+.git/
+.gitignore
